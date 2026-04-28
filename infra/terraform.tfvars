@@ -1,0 +1,8 @@
+location = "northeurope"
+resource_group_name = "flask-rg"
+sql_server_name = "flasksqlserver"
+sql_admin_user = "flaskadmin"
+sql_admin_password = "ChangeMe123!"
+vm_user = "azureuser"
+ssh_public_key = "~/.ssh/id_rsa.pub"
+nic_id = "REPLACE_WITH_NIC_ID"

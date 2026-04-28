@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Flask Calculator</title>
+    {{ url_for('static', filename='style.css') }}
+</head>
+<body>
+
+<section class="calculator">
+    <form method="POST">
+        <input type="text" name="screen" class="screen" value="{{ screen }}" readonly>
+
+        <div class="button">
+            <button name="screen" value="{{ screen }}*" class="btn btn-yellow">*</button>
+            <button name="screen" value="{{ screen }}/" class="btn btn-yellow">/</button>
+            <button name="screen" value="{{ screen }}-" class="btn btn-yellow">-</button>
+            <button name="screen" value="{{ screen }}+" class="btn btn-yellow">+</button>
+
+            {% for num in [9,8,7,6,5,4,3,2,1,0] %}
+                <button name="screen"
+                        value="{{ screen }}{{ num }}"
+                        class="btn btn-grey">{{ num }}</button>
+            {% endfor %}
+
+            <button name="screen" value="{{ screen }}." class="btn btn-grey">.</button>
+            <button name="equal" class="btn btn-equal">=</button>
+            <button name="clear" class="btn btn-clear">C</button>
+        </div>
+    </form>
+</section>
+
+</body>
+</html>

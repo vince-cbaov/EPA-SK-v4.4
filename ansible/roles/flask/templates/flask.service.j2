@@ -1,0 +1,12 @@
+[Unit]
+Description=Flask Calculator
+After=network.target
+
+[Service]
+EnvironmentFile=/etc/flask.env
+WorkingDirectory=/opt/flask-app
+ExecStart=/usr/bin/python3 app.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

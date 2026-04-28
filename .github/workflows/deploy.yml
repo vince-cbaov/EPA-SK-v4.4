@@ -1,0 +1,42 @@
+name: Deploy Flask Calculator (Terraform + Ansible)
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Install Terraform
+      uses: hashicorp/setup-terraform@v3
+
+    - name: Terraform Init & Apply
+      working-directory: infra
+      env:
+        ARM_CLIENT_ID: ${{ secrets.ARM_CLIENT_ID }}
+        ARM_CLIENT_SECRET: ${{ secrets.ARM_CLIENT_SECRET }}
+        ARM_SUBSCRIPTION_ID: ${{ secrets.ARM_SUBSCRIPTION_ID }}
+        ARM_TENANT_ID: ${{ secrets.ARM_TENANT_ID }}
+      run: |
+        terraform init
+        terraform apply -auto-approve
+
+    - name: Install Ansible
+      run: sudo apt update && sudo apt install -y ansible
+
+    - name: Generate Inventory
+      env:
+        SQL_PASSWORD: ${{ secrets.SQL_PASSWORD }}
+      run: |
+        chmod +x scripts/generate_inventory.sh
+        ./scripts/generate_inventory.sh
+
+    - name: Run Ansible
+      run: |
+        ansible-playbook -i ansible/inventory.ini ansible/playbook.yml

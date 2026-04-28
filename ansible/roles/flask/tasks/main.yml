@@ -1,0 +1,45 @@
+- name: Install OS packages
+  apt:
+    name:
+      - python3
+      - python3-pip
+      - unixodbc-dev
+      - curl
+    update_cache: yes
+
+- name: Install Microsoft ODBC Driver
+  shell: |
+    curl https://packages.microsoft.com/keys/microsoft.asc | apt-key add -
+    curl https://packages.microsoft.com/config/ubuntu/22.04/prod.list > /etc/apt/sources.list.d/mssql-release.list
+    apt update
+    ACCEPT_EULA=Y apt install -y msodbcsql18
+
+- name: Install Python libraries
+  pip:
+    name:
+      - flask
+      - sqlalchemy
+      - pyodbc
+
+- name: Copy calculator to VM
+  copy:
+    src: ../../calculator/
+    dest: /opt/flask-app/
+    mode: "0755"
+
+- name: Create environment variables
+  copy:
+    dest: /etc/flask.env
+    content: |
+      DATABASE_URL=mssql+pyodbc://{{ sql_user }}:{{ sql_password }}@{{ sql_server }}.database.windows.net/CalculatorDB?driver=ODBC+Driver+18+for+SQL+Server
+
+- name: Install systemd service
+  template:
+    src: flask.service.j2
+    dest: /etc/systemd/system/flask.service
+
+- name: Enable and start Flask
+  systemd:
+    name: flask
+    enabled: true
+    state: restarted

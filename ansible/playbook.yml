@@ -1,0 +1,4 @@
+- hosts: flask
+  become: true
+  roles:
+    - flask

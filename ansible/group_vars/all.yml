@@ -1,0 +1,8 @@
+# Azure SQL connection details
+sql_server: flasksqlserver
+sql_user: flaskadmin
+sql_password: ChangeMe123!
+
+# Application settings
+app_directory: /opt/flask-app
+app_port: 5000
